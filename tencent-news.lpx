@@ -8,7 +8,7 @@ DOMAIN,news.ssp.qq.com,REJECT
 DOMAIN-SUFFIX,ssp.qq.com,REJECT
 
 [Script]
-response if ${url} ~= /^https?:\/\/r\.inews\.qq\.com\/gw\/page\/channel_feed/i then script("https://zhaoyi1981.github.io/Loon-plugins/qq-news-feed.js") with enable=true, tag="腾讯新闻去广告", timeout=60, requires_body=true
+http-response ^https?:\/\/r\.inews\.qq\.com\/gw\/page\/channel_feed script-path=https://zhaoyi1981.github.io/Loon-plugins/qq-news-feed.js, requires-body=true, timeout=60, tag=腾讯新闻去广告, enable=true
 
 [MITM]
 hostname = %APPEND% r.inews.qq.com
