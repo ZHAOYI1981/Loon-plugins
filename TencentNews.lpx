@@ -19,7 +19,7 @@ request if ${url} ~= /^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemote
 
 
 [Script]
-response if ${url} ~= /^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList)|gw\/page\/(event_detail|channel_feed)|news_feed\/hot_module_list))/i then script("https://cdn.jsdelivr.net/gh/ZHAOYI1981/Loon-plugins@main/qq-news-feed.js") with enable=${tgxyxbwf_enable}, tag="腾讯新闻", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList)|gw\/page\/(event_detail|channel_feed)|news_feed\/hot_module_list))/i then script("https://cdn.jsdelivr.net/gh/ZHAOYI1981/Loon-plugins@main/qq-news-feed.js") with enable=true, tag="腾讯新闻", timeout=60, requires_body=true
 
 [MITM]
 hostname = r.inews.qq.com, news.ssp.qq.com
