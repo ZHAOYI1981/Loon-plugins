@@ -1,0 +1,13 @@
+#!name=腾讯新闻信息流去广告
+#!desc=删除信息流广告组件，拦截腾讯广告投放域名
+#!author=ZHAOYI1981
+
+[Rule]
+DOMAIN,news.ssp.qq.com,REJECT
+DOMAIN-SUFFIX,ssp.qq.com,REJECT
+
+[Script]
+http-response ^https?:\/\/r\.inews\.qq\.com\/gw\/page\/channel_feed script-path=https://cdn.jsdelivr.net/gh/ZHAOYI1981/Loon-plugins@main/qq-news-feed.js, requires-body=true, timeout=60, tag=腾讯新闻信息流去广告
+
+[MITM]
+hostname = %APPEND% r.inews.qq.com
