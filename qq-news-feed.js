@@ -35,6 +35,9 @@ if (url.includes("r.inews.qq.com/gw/page/event_detail")) {
         name = '热点精选getQQNewsListItems';
     } else if (url.includes("r.inews.qq.com/getRecommendSubList")) {
         name = 'getRecommendSubList';
+    } else if (url.includes("r.inews.qq.com/getNewsRelateModule") || url.includes("r.inews.qq.com/getSimpleNews")) {
+        name = 'article';
+        cleanAds(body);
     } else if (url.includes("r.inews.qq.com/getTagFeedList")) {
         // 如地方专区下的 XX旅游 XX美食列表广告
         name = 'getTagFeedList';
@@ -70,5 +73,28 @@ function removeAdList(name) {
     } else {
         console.log($response.body);
         $notification.post('腾讯新闻App脚本错误', name, '无widget_list字段');
+    }
+}
+
+
+function cleanAds(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    if (Array.isArray(obj)) {
+        for (let i = obj.length - 1; i >= 0; i--) {
+            const it = obj[i];
+            if (it && typeof it === 'object') {
+                const t = String(it.widget_type || it.type || it.card_type || it.module_type || '');
+                if (/ad/i.test(t)) { obj.splice(i, 1); continue; }
+            }
+            cleanAds(it);
+        }
+        return;
+    }
+    for (const k of Object.keys(obj)) {
+        if (/^(adList|ad_list|bannerAd|banner_ad|ads|adInfo|ad_info)$/i.test(k)) {
+            obj[k] = Array.isArray(obj[k]) ? [] : null;
+        } else {
+            cleanAds(obj[k]);
+        }
     }
 }
