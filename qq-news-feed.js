@@ -33,6 +33,8 @@ if (url.includes("r.inews.qq.com/gw/page/event_detail")) {
     } else if (url.includes("r.inews.qq.com/getQQNewsListItems")) {
         // 弃用
         name = '热点精选getQQNewsListItems';
+    } else if (url.includes("r.inews.qq.com/getRecommendSubList")) {
+        name = 'getRecommendSubList';
     } else if (url.includes("r.inews.qq.com/getTagFeedList")) {
         // 如地方专区下的 XX旅游 XX美食列表广告
         name = 'getTagFeedList';
