@@ -1,0 +1,19 @@
+#!name=GoogleSearch Google搜索直达
+#!desc=把 Safari 默认搜索引擎（Bing/百度/搜狗/360/DuckDuckGo 等）的搜索直达重定向到 Google 搜索
+#!author=ZHAOYI1981
+#!homepage=https://github.com/ZHAOYI1981/Loon-plugins
+
+[Rewrite]
+^https?:\/\/(?:www|cn)\.bing\.com\/search\?(?:[^#]*&)?q=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/(?:www|m)\.baidu\.com\/s\?(?:[^#]*&)?(?:wd|word)=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/www\.sogou\.com\/web\?(?:[^#]*&)?query=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/m\.sogou\.com\/web\/searchList\.jsp\?(?:[^#]*&)?keyword=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/www\.so\.com\/s\?(?:[^#]*&)?q=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/(?:html\.)?duckduckgo\.com\/(?:html\/)?\?(?:[^#]*&)?q=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/search\.brave\.com\/search\?(?:[^#]*&)?q=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/www\.ecosia\.org\/search\?(?:[^#]*&)?q=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/search\.yahoo\.com\/search\?(?:[^#]*&)?p=([^&#]+).* https://www.google.com/search?q=$1 302
+^https?:\/\/www\.google\.(?:cn|com\.hk)\/search\?(.*) https://www.google.com/search?$1 302
+
+[MITM]
+hostname = %APPEND% www.bing.com, cn.bing.com, www.baidu.com, m.baidu.com, www.sogou.com, m.sogou.com, www.so.com, duckduckgo.com, html.duckduckgo.com, search.brave.com, www.ecosia.org, search.yahoo.com, www.google.cn, www.google.com.hk
