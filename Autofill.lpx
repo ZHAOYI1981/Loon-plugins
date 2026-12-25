@@ -1,0 +1,10 @@
+#!name=Autofill 家里IP自动填充
+#!desc=为家里局域网 IP（192.168/10/172.16-31）网页登录表单补 autocomplete，方便 iOS 自动填充账号密码
+#!author=ZHAOYI1981
+#!homepage=https://github.com/ZHAOYI1981/Loon-plugins
+
+[Script]
+http-response ^https?:\/\/(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2[0-9]|3[01])(?:\.\d{1,3}){2})(?::\d+)?(?:\/|$) script-path=https://cdn.jsdelivr.net/gh/ZHAOYI1981/Loon-plugins@main/autofill.js, requires-body=true, timeout=60, tag=Autofill家里IP
+
+[MITM]
+hostname = %APPEND% 192.168.*, 10.*, 172.16.*, 172.17.*, 172.18.*, 172.19.*, 172.20.*, 172.21.*, 172.22.*, 172.23.*, 172.24.*, 172.25.*, 172.26.*, 172.27.*, 172.28.*, 172.29.*, 172.30.*, 172.31.*
