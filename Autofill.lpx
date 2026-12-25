@@ -1,10 +1,9 @@
 #!name=Autofill 家里IP自动填充
-#!desc=为家里局域网 IP（192.168/10/172.16-31）网页登录表单补 autocomplete，方便 iOS 自动填充账号密码
+#!desc=为家里服务 IP（192.168.5.81-192.168.5.98）http 网页登录表单补 autocomplete，方便 iOS 自动填充账号密码；纯 Rewrite 实现，无外链脚本、无 MITM
 #!author=ZHAOYI1981
 #!homepage=https://github.com/ZHAOYI1981/Loon-plugins
 
-[Script]
-http-response ^https?:\/\/(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2[0-9]|3[01])(?:\.\d{1,3}){2})(?::\d+)?(?:\/|$) script-path=https://cdn.jsdelivr.net/gh/ZHAOYI1981/Loon-plugins@main/autofill.js, requires-body=true, timeout=60, tag=Autofill家里IP
-
-[MITM]
-hostname = %APPEND% 192.168.*, 10.*, 172.16.*, 172.17.*, 172.18.*, 172.19.*, 172.20.*, 172.21.*, 172.22.*, 172.23.*, 172.24.*, 172.25.*, 172.26.*, 172.27.*, 172.28.*, 172.29.*, 172.30.*, 172.31.*
+[Rewrite]
+# 仅匹配 http://192.168.5.81-192.168.5.98（8[1-9]=81-89，9[0-8]=90-98），不匹配 https、不做 MITM。
+# 一条 response-body-replace-regex 内依次执行多组替换：password->current-password，email/邮箱->email，账号类文本框->username，普通 text->username；已有 autocomplete 的 input 不重复添加。空格用 \x20 表示。
+^http:\/\/192\.168\.5\.(?:8[1-9]|9[0-8])(?::\d+)?(?:\/|$) response-body-replace-regex (?i)(<input\b(?![^>]*\sautocomplete\s*=)[^>]*\stype\s*=\s*(?:"password"|'password'|password(?=[\s/>]))[^>]*?)(\s*/?>) $1\x20autocomplete="current-password"$2 (?i)(<input\b(?![^>]*\sautocomplete\s*=)(?![^>]*\stype\s*=\s*["']?(?:password|hidden|checkbox|radio|submit|button|file|search)(?=[\s"'/>]))(?=[^>]*?(?:\stype\s*=\s*(?:"email"|'email'|email(?=[\s/>]))|email|邮箱))[^>]*?)(\s*/?>) $1\x20autocomplete="email"$2 (?i)(<input\b(?![^>]*\sautocomplete\s*=)(?=[^>]*\stype\s*=\s*(?:"(?:text|tel|number)"|'(?:text|tel|number)'|(?:text|tel|number)(?=[\s/>])))(?=[^>]*?(?:user|account|login|账号|帐号|用户名|账户|手机|电话))[^>]*?)(\s*/?>) $1\x20autocomplete="username"$2 (?i)(<input\b(?![^>]*\sautocomplete\s*=)(?![^>]*\stype\s*=)(?=[^>]*?(?:user|account|login|账号|帐号|用户名|账户|手机|电话))[^>]*?)(\s*/?>) $1\x20autocomplete="username"$2 (?i)(<input\b(?![^>]*\sautocomplete\s*=)[^>]*\stype\s*=\s*(?:"text"|'text'|text(?=[\s/>]))[^>]*?)(\s*/?>) $1\x20autocomplete="username"$2
