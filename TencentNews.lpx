@@ -13,6 +13,7 @@
 tgxyxbwf_enable = switch,true,false,tag=腾讯新闻-脚本开关
 
 [Rewrite]
+request if ${url} ~= /^https?:\/\/(yuanbao\.tencent\.com|static\.yuanbao\.tencent\.com)/i then reject(404)
 #^https?:\/\/r\.inews\.qq\.com\/getSplash\?apptype=ios&startarticleid=&__qnr= reject-img
 request if ${url} ~= /^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig)/i then reject(404)
 request if ${url} ~= /^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc)/i then reject(404)
@@ -22,4 +23,4 @@ request if ${url} ~= /^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemote
 response if ${url} ~= /^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|NewsRelateModule|SimpleNews)|gw\/page\/(event_detail|channel_feed)|news_feed\/hot_module_list))/i then script("https://zhaoyi1981.github.io/Loon-plugins/qq-news-feed.js") with enable=true, tag="腾讯新闻", timeout=60, requires_body=true
 
 [MITM]
-hostname = r.inews.qq.com, news.ssp.qq.com
+hostname = r.inews.qq.com, news.ssp.qq.com, yuanbao.tencent.com, static.yuanbao.tencent.com

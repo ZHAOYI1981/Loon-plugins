@@ -84,14 +84,14 @@ function cleanAds(obj) {
             const it = obj[i];
             if (it && typeof it === 'object') {
                 const t = String(it.widget_type || it.type || it.card_type || it.module_type || '');
-                if (/ad/i.test(t)) { obj.splice(i, 1); continue; }
+                if (/ad|yuanbao/i.test(t)) { obj.splice(i, 1); continue; }
             }
             cleanAds(it);
         }
         return;
     }
     for (const k of Object.keys(obj)) {
-        if (/^(adList|ad_list|bannerAd|banner_ad|ads|adInfo|ad_info)$/i.test(k)) {
+        if (/^(adList|ad_list|bannerAd|banner_ad|ads|adInfo|ad_info)$/i.test(k) || /yuanbao|ai_assistant|aiAssistant/i.test(k)) {
             obj[k] = Array.isArray(obj[k]) ? [] : null;
         } else {
             cleanAds(obj[k]);
