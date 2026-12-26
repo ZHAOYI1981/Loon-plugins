@@ -20,7 +20,7 @@ request if ${url} ~= /^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemote
 
 
 [Script]
-response if ${url} ~= /^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|NewsRelateModule|SimpleNews)|gw\/page\/(event_detail|channel_feed)|news_feed\/hot_module_list))/i then script("https://zhaoyi1981.github.io/Loon-plugins/qq-news-feed.js") with enable=true, tag="腾讯新闻", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList|RecommendSubList|NewsRelateModule|SimpleNews)|gw\/page\/(event_detail|channel_feed)|news_feed\/hot_module_list))/i then script("https://zhaoyi1981.github.io/Loon-plugins/qq-news-feed.js?v=3") with enable=true, tag="腾讯新闻", timeout=60, requires_body=true
 
 [MITM]
 hostname = r.inews.qq.com, news.ssp.qq.com, yuanbao.tencent.com, static.yuanbao.tencent.com
