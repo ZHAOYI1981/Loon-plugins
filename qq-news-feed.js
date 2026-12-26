@@ -91,7 +91,7 @@ function cleanAds(obj) {
         return;
     }
     for (const k of Object.keys(obj)) {
-        if (/^(adList|ad_list|bannerAd|banner_ad|ads|adInfo|ad_info)$/i.test(k) || /yuanbao|ai_assistant|aiAssistant|float|pendant|bubble|agent_card|bot_/i.test(k)) {
+        if (/^(adList|ad_list|bannerAd|banner_ad|ads|adInfo|ad_info)$/i.test(k) || /yuanbao|ai_assistant|aiAssistant|extendItems|extend_items/i.test(k)) {
             obj[k] = Array.isArray(obj[k]) ? [] : null;
         } else {
             cleanAds(obj[k]);
