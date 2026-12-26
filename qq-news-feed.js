@@ -84,7 +84,7 @@ function cleanAds(obj) {
             const it = obj[i];
             if (it && typeof it === 'object') {
                 const t = String(it.widget_type || it.type || it.card_type || it.module_type || '');
-                if (/ad|yuanbao/i.test(t)) { obj.splice(i, 1); continue; }
+                if (/(^|_)ad(_|$)|advert|yuanbao/i.test(t)) { obj.splice(i, 1); continue; }
             }
             cleanAds(it);
         }
