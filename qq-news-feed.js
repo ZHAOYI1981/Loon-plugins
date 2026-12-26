@@ -38,6 +38,9 @@ if (url.includes("r.inews.qq.com/gw/page/event_detail")) {
     } else if (url.includes("r.inews.qq.com/getNewsRelateModule") || url.includes("r.inews.qq.com/getSimpleNews")) {
         name = 'article';
         cleanAds(body);
+        if ('ai_switch' in body) body.ai_switch = false;
+        if ('ai_feedback_switch' in body) body.ai_feedback_switch = false;
+        body.ai_first_question = null;
     } else if (url.includes("r.inews.qq.com/getTagFeedList")) {
         // 如地方专区下的 XX旅游 XX美食列表广告
         name = 'getTagFeedList';
